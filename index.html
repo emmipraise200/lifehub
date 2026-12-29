@@ -70,4 +70,15 @@ window.logout=async()=>{let {error}=await supabase.auth.signOut();if(error){aler
 window.refreshAll=async()=>{await refreshWallet();await loadTasks();await loadHistory();if(profile?.role==='admin')await loadAdmin();};
 supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){user=null;profile=null;showPublic('home');}});
 await loadUser();
-</script></body></html>
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("LIFEHUB app setup:", error));
+  });
+}
+</script>
+
+</body></html>

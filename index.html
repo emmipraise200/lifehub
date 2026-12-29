@@ -1,423 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEHUB - Connecting People</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a56">
+<title>LIFEHUB — Connecting People</title>
 <style>
 :root{--navy:#102a56;--green:#38d9a9;--bg:#f3f6fb;--ink:#172033;--muted:#667085;--line:#e4e9f1}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--ink);min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{background:var(--navy);color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:800;color:var(--green);letter-spacing:.5px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button,.main-btn{border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:var(--navy);font-weight:700}
-.hero{background:var(--navy);color:white;text-align:center;padding:58px 18px}
-.hero h1{font-size:clamp(28px,5vw,42px);margin-bottom:14px}
-.hero p{max-width:650px;margin:0 auto 22px;line-height:1.7;color:#e5edfa}
-section{padding:30px 18px}
-section h2{text-align:center;margin-bottom:20px;color:var(--navy)}
-.wrap{max-width:1100px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.card,.panel,.form-box{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 14px #0000000c}
-.card h3{color:var(--navy);font-size:17px;margin:8px 0}
-.card p{color:var(--muted);font-size:14px;line-height:1.5}
-.card .emoji{font-size:25px}
-.page{display:none;max-width:1100px;margin:25px auto;padding:0 15px 35px}
-.page.active{display:block}
-.auth-page{max-width:480px}
-.form-box h2{color:var(--navy);text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:var(--muted);line-height:1.5;margin-bottom:18px}
-.field{margin:10px 0}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px;color:#344054}
-.field input,.field select{width:100%;padding:13px;border:1px solid #d0d5dd;border-radius:8px;background:white}
-.primary,.secondary,.danger{border:0;border-radius:8px;padding:12px 15px;font-weight:bold}
-.primary{background:var(--navy);color:white}
-.secondary{background:#e8f8f2;color:#087f5b}
-.danger{background:#fff0f0;color:#b42318}
-.full{width:100%;margin-top:10px}
-.msg{margin-top:12px;text-align:center;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
-.error{color:#c92a2a}.success{color:#087f5b}.info{color:var(--navy)}
-.switch{text-align:center;margin-top:16px;color:var(--muted);font-size:14px}
-a{color:#087f5b;font-weight:bold;cursor:pointer;text-decoration:none}
-.dash-head{background:var(--navy);color:white;padding:22px;border-radius:14px;margin-bottom:17px}
-.dash-head h2{margin:8px 0;color:white}
-.dash-head p{color:#dbe7f7}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:15px 0}
-.stat{background:#24436e;padding:14px;border-radius:10px}
-.stat small{color:#d5e4ff;display:block;margin-bottom:7px}
-.stat strong{font-size:23px;color:white}
-.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
-.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:8px;padding:10px 13px;color:var(--navy);font-weight:bold}
-.tabs button.active{background:var(--navy);color:white}
-.view{display:none}.view.active{display:block}
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.feature{background:white;border-radius:12px;padding:17px;border:1px solid var(--line)}
-.feature h3{margin:7px 0;color:var(--navy)}
-.feature p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--navy);background:#f8fafc}
-.table-wrap{overflow:auto}
-.note{background:#fff8e6;border:1px solid #f3d58b;padding:12px;border-radius:9px;color:#7a5100;font-size:13px;line-height:1.5;margin:12px 0}
-.empty{padding:20px;text-align:center;color:var(--muted)}
-footer{background:var(--navy);color:white;text-align:center;padding:22px;line-height:1.8;margin-top:25px}
-.hidden{display:none!important}
-@media(max-width:520px){header{align-items:flex-start}.hero{padding:42px 16px}.card,.panel{padding:16px}.page{margin-top:15px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}header{background:var(--navy);color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:24px;font-weight:bold;color:var(--green)}button{border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer;background:var(--green);color:var(--navy)}button:disabled{opacity:.5}.danger{background:#ffe8e8;color:#a11}.primary{background:var(--navy);color:white}.secondary{background:#e8f8f2;color:#087f5b}nav{display:flex;gap:7px;flex-wrap:wrap}.wrap{max-width:1100px;margin:auto;padding:18px}.hero{background:var(--navy);color:white;text-align:center;padding:42px 18px}.hero p{line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card,.panel,.formbox{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 14px #0000000c}.card h3{color:var(--navy);margin:8px 0}.page{display:none;max-width:1100px;margin:22px auto;padding:0 14px 30px}.page.active{display:block}.auth{max-width:480px}.field{margin:12px 0}.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:8px;font:inherit}.field textarea{min-height:90px}.msg{margin:10px 0;line-height:1.5}.error{color:#b42318}.success{color:#087f5b}.muted{color:var(--muted)}.dashhead{background:var(--navy);color:white;padding:20px;border-radius:13px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:15px}.stat{background:#24436e;padding:13px;border-radius:9px}.stat small{display:block;color:#d5e4ff}.stat strong{font-size:21px}.tabs{display:flex;gap:7px;overflow:auto;padding:14px 0}.tabs button{white-space:nowrap;background:white;border:1px solid var(--line)}.tabs button.active{background:var(--navy);color:white}.view{display:none}.view.active{display:block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}.note{background:#fff8e6;border:1px solid #f3d58b;padding:12px;border-radius:9px;color:#795000;margin:12px 0;line-height:1.5}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7f9fc;color:var(--navy)}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}footer{text-align:center;background:var(--navy);color:white;padding:20px;margin-top:25px}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">LIFEHUB</div>
-  <nav id="topNav">
-    <button onclick="showPublic('home')">Home</button>
-    <button onclick="showPublic('login')">Login</button>
-    <button onclick="showPublic('register')">Register</button>
-  </nav>
-  <button id="navLogout" class="danger hidden" onclick="logout()">Logout</button>
-</header>
-
-<main id="home">
-  <div class="hero">
-    <h1>Welcome to LIFEHUB</h1>
-    <p>Everything you need, all in one place. Learn, connect, discover opportunities and grow with LIFEHUB.</p>
-    <button class="main-btn" onclick="showPublic('register')">Get Started</button>
-  </div>
-  <section class="wrap">
-    <h2>Explore LIFEHUB</h2>
-    <div class="grid" id="publicServices"></div>
-  </section>
-</main>
-
-<div id="register" class="page auth-page">
- <div class="form-box">
-  <h2>Create Your LIFEHUB Account</h2><p class="sub">Join LIFEHUB and discover new opportunities.</p>
-  <form id="registerForm">
-   <div class="field"><label>Full name</label><input id="regName" autocomplete="name" required></div>
-   <div class="field"><label>Email address</label><input id="regEmail" type="email" autocomplete="email" required></div>
-   <div class="field"><label>Phone number</label><input id="regPhone" type="tel" autocomplete="tel" required></div>
-   <div class="field"><label>Password (at least 8 characters)</label><input id="regPassword" type="password" minlength="8" autocomplete="new-password" required></div>
-   <div class="field"><label>Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" required></div>
-   <button class="primary full" id="registerButton">Create Account</button>
-  </form>
-  <p id="registerMessage" class="msg"></p>
-  <p class="switch">Already registered? <a onclick="showPublic('login')">Login here</a></p>
- </div>
-</div>
-
-<div id="login" class="page auth-page">
- <div class="form-box">
-  <h2>Welcome Back!</h2><p class="sub">Login to continue your LIFEHUB journey.</p>
-  <form id="loginForm">
-   <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
-   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
-   <div class="row"><label style="font-size:13px"><input type="checkbox" id="rememberEmail"> Remember email</label><a onclick="forgotPassword()">Forgot password?</a></div>
-   <button class="primary full" id="loginButton">Login to LIFEHUB</button>
-  </form>
-  <p id="loginMessage" class="msg"></p>
-  <p class="switch">New to LIFEHUB? <a onclick="showPublic('register')">Create an account</a></p>
- </div>
-</div>
-
-<div id="dashboard" class="page">
- <div class="dash-head">
-  <div class="row"><span>YOUR LIFEHUB SPACE</span><span id="roleLabel">MEMBER</span></div>
-  <h2 id="welcomeName">Welcome!</h2><p id="userEmail"></p>
-  <div class="stats">
-   <div class="stat"><small>Available balance</small><strong id="availableBalance">₦0.00</strong></div>
-   <div class="stat"><small>Pending withdrawals</small><strong id="pendingBalance">₦0.00</strong></div>
-   <div class="stat"><small>Total credited</small><strong id="totalEarned">₦0.00</strong></div>
-  </div>
- </div>
- <div class="tabs" id="dashTabs">
-  <button class="active" data-view="overview">Overview</button>
-  <button data-view="earn">Quick Earnings</button>
-  <button data-view="wallet">My Wallet</button>
-  <button data-view="withdraw">Withdraw</button>
-  <button data-view="services">Services</button>
-  <button data-view="referral">Referral</button>
-  <button data-view="history">History</button>
-  <button data-view="profile">My Profile</button>
-  <button id="adminTab" class="hidden" data-view="admin">Admin</button>
- </div>
-
- <section id="view-overview" class="view active">
-  <h2 style="text-align:left">Your LIFEHUB Dashboard</h2>
-  <div class="feature-grid">
-   <div class="feature"><div class="emoji">💼</div><h3>Quick Earnings</h3><p>Explore genuine tasks and opportunities published by LIFEHUB.</p><button class="secondary" onclick="openView('earn')">Explore tasks</button></div>
-   <div class="feature"><div class="emoji">👛</div><h3>My Wallet</h3><p>Check available and pending balances and your account activity.</p><button class="secondary" onclick="openView('wallet')">Open wallet</button></div>
-   <div class="feature"><div class="emoji">🏦</div><h3>Withdraw Money</h3><p>Request a withdrawal from your available balance.</p><button class="secondary" onclick="openView('withdraw')">Make withdrawal</button></div>
-   <div class="feature"><div class="emoji">🎁</div><h3>Referral</h3><p>Share your invite link. Rewards apply only when an approved programme is active.</p><button class="secondary" onclick="openView('referral')">My referral</button></div>
-  </div>
- </section>
-
- <section id="view-earn" class="view">
-  <h2 style="text-align:left">Quick Earnings</h2>
-  <div class="note">Only tasks with a real sponsor, clear instructions and confirmed payment funding should be published. LIFEHUB does not guarantee earnings.</div>
-  <div class="feature-grid" id="taskList">
-   <div class="feature"><div class="emoji">📝</div><h3>Surveys</h3><p>Paid surveys will appear here when an approved survey partner or funded task is connected.</p><span class="msg info">No active funded tasks yet.</span></div>
-   <div class="feature"><div class="emoji">⌨️</div><h3>Typing and data entry</h3><p>Simple typing jobs will be listed here after administrator approval.</p><span class="msg info">No active funded tasks yet.</span></div>
-   <div class="feature"><div class="emoji">🎨</div><h3>Design tasks</h3><p>Flyer and graphic design opportunities from verified clients.</p><span class="msg info">No active funded tasks yet.</span></div>
-   <div class="feature"><div class="emoji">🎙️</div><h3>Voice and app testing</h3><p>Voice recording and app testing opportunities from verified providers.</p><span class="msg info">No active funded tasks yet.</span></div>
-   <div class="feature"><div class="emoji">📣</div><h3>Product promotion</h3><p>Approved promotions with disclosed commission terms.</p><span class="msg info">No active funded tasks yet.</span></div>
-   <div class="feature"><div class="emoji">📚</div><h3>Learn and earn</h3><p>Learn useful skills and apply for eligible paid assignments.</p><span class="msg info">No active funded tasks yet.</span></div>
-  </div>
- </section>
-
- <section id="view-wallet" class="view">
-  <h2 style="text-align:left">My Wallet</h2>
-  <div class="panel">
-   <p>Available balance</p><h2 id="walletAvailable" style="text-align:left;font-size:30px">₦0.00</h2>
-   <p style="margin-top:12px">Pending balance: <strong id="walletPending">₦0.00</strong></p>
-   <p class="note">Your wallet balance is updated from the LIFEHUB database. Do not treat pending rewards or unapproved tasks as withdrawable money.</p>
-   <button class="primary" onclick="openView('withdraw')">Withdraw funds</button>
-  </div>
- </section>
-
- <section id="view-withdraw" class="view">
-  <h2 style="text-align:left">Withdraw Money</h2>
-  <div class="panel">
-   <p>Available to withdraw: <strong id="withdrawAvailable">₦0.00</strong></p>
-   <div class="note">No minimum withdrawal amount is set by this form. You can request any positive amount up to your available balance. Bank transfer fees, if any, must be disclosed before payout.</div>
-   <form id="withdrawForm">
-    <div class="field"><label>Amount (₦)</label><input id="withdrawAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required></div>
-    <div class="field"><label>Bank name</label><input id="bankName" placeholder="e.g. First Bank" required></div>
-    <div class="field"><label>10-digit account number</label><input id="accountNumber" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="0123456789" required></div>
-    <div class="field"><label>Account name</label><input id="accountName" placeholder="Name on bank account" required></div>
-    <button class="primary" id="withdrawButton">Submit withdrawal request</button>
-   </form>
-   <p id="withdrawMessage" class="msg"></p>
-  </div>
- </section>
-
- <section id="view-services" class="view">
-  <h2 style="text-align:left">LIFEHUB Services</h2><div class="feature-grid" id="memberServices"></div>
- </section>
-
- <section id="view-referral" class="view">
-  <h2 style="text-align:left">Referral Centre</h2>
-  <div class="panel">
-   <p>Your referral code: <strong id="referralCode">Loading...</strong></p>
-   <p style="margin:12px 0">Share LIFEHUB with people you know. A referral reward is payable only when an official funded referral programme and its terms are activated.</p>
-   <button class="secondary" onclick="copyReferral()">Copy referral code</button>
-   <p id="referralMessage" class="msg"></p>
-  </div>
- </section>
-
- <section id="view-history" class="view">
-  <h2 style="text-align:left">Transaction History</h2>
-  <div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody id="transactionRows"><tr><td colspan="4" class="empty">Loading transactions...</td></tr></tbody></table></div>
-  <h2 style="text-align:left;margin-top:25px">Withdrawal Requests</h2>
-  <div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Bank</th><th>Status</th></tr></thead><tbody id="withdrawalRows"><tr><td colspan="4" class="empty">Loading requests...</td></tr></tbody></table></div>
- </section>
-
- <section id="view-profile" class="view">
-  <h2 style="text-align:left">My Profile</h2>
-  <div class="panel"><p><strong>Name:</strong> <span id="profileName"></span></p><p style="margin-top:10px"><strong>Email:</strong> <span id="profileEmail"></span></p><p style="margin-top:10px"><strong>Phone:</strong> <span id="profilePhone"></span></p></div>
- </section>
-
- <section id="view-admin" class="view">
-  <h2 style="text-align:left">Administrator Dashboard</h2>
-  <div class="note">Admin access is determined by the protected profiles.role value in Supabase. Never make yourself an admin by editing browser code. Admin management policies and payout processing must be configured securely in Supabase.</div>
-  <div class="panel"><h3>Platform overview</h3><p style="margin-top:10px">Member and withdrawal administration will appear here after secure admin database policies and approval functions are installed.</p><p id="adminMessage" class="msg info"></p></div>
- </section>
- <div style="text-align:right;margin-top:18px"><button class="danger" onclick="logout()">Logout</button></div>
-</div>
-
-<footer><p>© 2026 LIFEHUB. All Rights Reserved.</p><p>Connecting People. Creating Opportunities.</p></footer>
-
+<header><div class="logo">LIFEHUB</div><nav id="topNav"><button onclick="showPublic('home')">Home</button><button onclick="showPublic('login')">Login</button><button onclick="showPublic('register')">Register</button></nav><button id="logoutTop" class="danger hidden" onclick="logout()">Logout</button></header>
+<main id="home"><div class="hero"><h1>Welcome to LIFEHUB</h1><p>Learn, connect, discover opportunities and grow.</p><button onclick="showPublic('register')">Get Started</button></div><div class="wrap"><h2>Explore our six services</h2><div class="grid" id="publicServices"></div></div></main>
+<section id="register" class="page auth"><div class="formbox"><h2>Create account</h2><form id="registerForm"><div class="field"><label>Full name</label><input id="regName" required></div><div class="field"><label>Email</label><input id="regEmail" type="email" required></div><div class="field"><label>Phone</label><input id="regPhone" required></div><div class="field"><label>Password (8+ characters)</label><input id="regPassword" type="password" minlength="8" required></div><div class="field"><label>Confirm password</label><input id="confirmPassword" type="password" required></div><button class="primary" id="registerButton">Create account</button></form><p id="registerMessage" class="msg"></p><p>Already registered? <a onclick="showPublic('login')">Login</a></p></div></section>
+<section id="login" class="page auth"><div class="formbox"><h2>Welcome back</h2><form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" required></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required></div><button class="primary" id="loginButton">Login</button></form><p id="loginMessage" class="msg"></p><a onclick="forgotPassword()">Forgot password?</a></div></section>
+<section id="dashboard" class="page">
+<div class="dashhead"><div class="row"><span>YOUR LIFEHUB SPACE</span><strong id="roleLabel">MEMBER</strong></div><h2 id="welcomeName">Welcome</h2><div id="userEmail"></div><div class="stats"><div class="stat"><small>Available balance</small><strong id="availableBalance">₦0.00</strong></div><div class="stat"><small>Pending balance</small><strong id="pendingBalance">₦0.00</strong></div><div class="stat"><small>Total credited</small><strong id="totalEarned">₦0.00</strong></div></div></div>
+<div class="tabs" id="tabs"><button data-view="overview" class="active">Overview</button><button data-view="earn">Tasks</button><button data-view="wallet">Wallet</button><button data-view="withdraw">Withdraw</button><button data-view="services">Six services</button><button data-view="referral">Referral</button><button data-view="history">History</button><button data-view="profile">Profile</button><button data-view="admin" id="adminTab" class="hidden">Admin</button></div>
+<div id="view-overview" class="view active"><h2>Your dashboard</h2><div class="grid"><div class="card"><h3>Find tasks</h3><p>Browse funded opportunities.</p><button onclick="openView('earn')">Explore tasks</button></div><div class="card"><h3>My wallet</h3><p>View your available and pending balance.</p><button onclick="openView('wallet')">Open wallet</button></div><div class="card"><h3>Withdraw</h3><p>Request a bank transfer.</p><button onclick="openView('withdraw')">Withdraw</button></div><div class="card"><h3>Services</h3><p>Explore all six LIFEHUB service areas.</p><button onclick="openView('services')">View services</button></div></div></div>
+<div id="view-earn" class="view"><h2>Task marketplace</h2><div class="note">Only tasks with confirmed funding are shown. Member receives 80% and LIFEHUB receives 20% after approved work.</div><div class="panel"><h3>Post a task</h3><form id="taskForm"><div class="field"><label>Service category</label><select id="taskCategory" required></select></div><div class="field"><label>Task title</label><input id="taskTitle" required maxlength="120"></div><div class="field"><label>Instructions</label><textarea id="taskDescription" required></textarea></div><div class="field"><label>Task reward / funding amount (₦)</label><input id="taskAmount" type="number" min="1" step=".01" required></div><button class="primary" id="taskButton">Create task</button></form><p id="taskMessage" class="msg"></p></div><h3 style="margin:18px 0 10px">Available and your tasks</h3><div id="taskList" class="grid">Loading tasks…</div></div>
+<div id="view-wallet" class="view"><div class="panel"><h2>My wallet</h2><p>Available: <strong id="walletAvailable">₦0.00</strong></p><p>Pending: <strong id="walletPending">₦0.00</strong></p><button onclick="openView('history')">View history</button></div></div>
+<div id="view-withdraw" class="view"><div class="panel"><h2>Withdraw money</h2><p>Available: <strong id="withdrawAvailable">₦0.00</strong></p><form id="withdrawForm"><div class="field"><label>Amount (₦)</label><input id="withdrawAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>Bank name</label><input id="bankName" required></div><div class="field"><label>10-digit account number</label><input id="accountNumber" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div><div class="field"><label>Account name</label><input id="accountName" required></div><button class="primary" id="withdrawButton">Submit request</button></form><p id="withdrawMessage" class="msg"></p></div></div>
+<div id="view-services" class="view"><h2>Six LIFEHUB services</h2><div id="memberServices" class="grid"></div><p class="note">Choose a service to start a task in that category. Listings appear when tasks are created and funded.</p></div>
+<div id="view-referral" class="view"><div class="panel"><h2>Referral centre</h2><p>Your referral code: <strong id="referralCode"></strong></p><p>Referral rewards are not activated until official programme terms are published.</p><button onclick="copyReferral()">Copy referral code</button><p id="referralMessage" class="msg"></p></div></div>
+<div id="view-history" class="view"><h2>Transactions</h2><div class="panel tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody id="transactionRows"></tbody></table></div><h2>Withdrawals</h2><div class="panel tablewrap"><table><thead><tr><th>Date</th><th>Amount</th><th>Bank</th><th>Status</th></tr></thead><tbody id="withdrawalRows"></tbody></table></div></div>
+<div id="view-profile" class="view"><div class="panel"><h2>My profile</h2><p id="profileName"></p><p id="profileEmail"></p><p id="profilePhone"></p></div></div>
+<div id="view-admin" class="view"><h2>Administrator dashboard</h2><div class="note">Admin controls are protected by Supabase database permissions. Approving a withdrawal records the decision; the bank transfer must still be sent manually.</div><div id="adminMessage" class="msg"></div><h3>Funding awaiting review</h3><div id="adminFunding" class="grid"></div><h3 style="margin-top:18px">Task applications</h3><div id="adminApplications" class="grid"></div><h3 style="margin-top:18px">Submitted work</h3><div id="adminSubmissions" class="grid"></div><h3 style="margin-top:18px">Withdrawal requests</h3><div id="adminWithdrawals" class="grid"></div></div>
+<div class="row" style="margin-top:18px"><button class="danger" onclick="logout()">Logout</button><button class="secondary" onclick="refreshAll()">Refresh</button></div></section>
+<footer>© 2026 LIFEHUB · Connecting People. Creating Opportunities.</footer>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = 'https://pbjhyvvkctuidtuvbyfu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_YCg2sI8d0KuE2Q4YmbPIJg_HdmLC61Q';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const services = [
- ['📚','Education','Learning resources, study support and academic opportunities.'],
- ['💼','Jobs','Discover job listings and career opportunities.'],
- ['🏢','Business','Business promotion, services and opportunities.'],
- ['👥','Community','Connect, share ideas and build relationships.'],
- ['🛠️','Daily Services','Useful everyday services and local opportunities.'],
- ['💻','Technology','Technology, digital skills and innovation.']
-];
-const money = n => '₦' + Number(n || 0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
-const el = id => document.getElementById(id);
-let currentUser = null;
-let currentProfile = null;
-let currentWallet = null;
-
-function renderServices(target){
- el(target).innerHTML = services.map(s=>`<article class="card"><div class="emoji">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
-}
-renderServices('publicServices');
-renderServices('memberServices');
-
-window.showPublic = function(page){
- el('home').style.display = page === 'home' ? 'block' : 'none';
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- if(page !== 'home') el(page).classList.add('active');
- el('topNav').classList.remove('hidden');
- el('navLogout').classList.add('hidden');
- window.scrollTo(0,0);
-};
-window.openView = function(view){
- document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
- document.querySelectorAll('#dashTabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
- el('view-'+view).classList.add('active');
- if(view==='wallet'||view==='overview'||view==='withdraw') refreshWallet();
- if(view==='history') loadHistory();
- window.scrollTo(0,0);
-};
-document.querySelectorAll('#dashTabs button').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
-
-function message(id,text,type='info'){
- el(id).textContent=text;
- el(id).className='msg '+type;
-}
-function loading(button,on,label){
- button.disabled=on;
- button.textContent=on?'Please wait...':label;
-}
-function showDashboard(){
- el('home').style.display='none';
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- el('dashboard').classList.add('active');
- el('topNav').classList.add('hidden');
- el('navLogout').classList.remove('hidden');
- openView('overview');
-}
-
-el('registerForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const name=el('regName').value.trim(),email=el('regEmail').value.trim(),phone=el('regPhone').value.trim();
- const password=el('regPassword').value,confirm=el('confirmPassword').value,button=el('registerButton');
- if(password!==confirm){message('registerMessage','Passwords do not match.','error');return;}
- loading(button,true,'Create Account');
- try{
-  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name,phone_number:phone}}});
-  if(error) throw error;
-  if(data.session){message('registerMessage','Account created successfully.','success');await loadUser();}
-  else message('registerMessage','Account created. Please confirm your email, then log in.','success');
- }catch(err){message('registerMessage',err.message||'Registration failed.','error');}
- finally{loading(button,false,'Create Account');}
-});
-
-el('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const email=el('loginEmail').value.trim(),password=el('loginPassword').value,button=el('loginButton');
- if(el('rememberEmail').checked)localStorage.setItem('lifehub_email',email);else localStorage.removeItem('lifehub_email');
- loading(button,true,'Login to LIFEHUB');
- try{
-  const {error}=await supabase.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  await loadUser();
- }catch(err){message('loginMessage',err.message||'Login failed.','error');}
- finally{loading(button,false,'Login to LIFEHUB');}
-});
-
-window.forgotPassword=async function(){
- const email=el('loginEmail').value.trim();
- if(!email){message('loginMessage','Enter your email address first.','error');return;}
- try{
-  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-  if(error)throw error;
-  message('loginMessage','If the account exists, a password reset email has been sent. Check your inbox.','success');
- }catch(err){message('loginMessage',err.message,'error');}
-};
-
-async function loadUser(){
- const {data,error}=await supabase.auth.getUser();
- if(error||!data.user){showPublic('home');return;}
- currentUser=data.user;
- const {data:profile,error:profileError}=await supabase.from('profiles').select('full_name,phone_number,role').eq('id',currentUser.id).maybeSingle();
- if(profileError)console.warn('Profile:',profileError.message);
- currentProfile=profile||{full_name:currentUser.user_metadata?.full_name||'LIFEHUB Member',phone_number:currentUser.user_metadata?.phone_number||'',role:'member'};
- el('welcomeName').textContent='Welcome, '+(currentProfile.full_name||'LIFEHUB Member')+'!';
- el('userEmail').textContent=currentUser.email||'';
- el('profileName').textContent=currentProfile.full_name||'Not provided';
- el('profileEmail').textContent=currentUser.email||'';
- el('profilePhone').textContent=currentProfile.phone_number||'Not provided';
- el('roleLabel').textContent=(currentProfile.role||'member').toUpperCase();
- const isAdmin=currentProfile.role==='admin';
- el('adminTab').classList.toggle('hidden',!isAdmin);
- el('adminMessage').textContent=isAdmin?'Administrator account detected. Admin actions require secured database permissions.':'';
- el('referralCode').textContent=currentUser.id.slice(0,8).toUpperCase();
- showDashboard();
- await refreshWallet();
-}
-
-async function refreshWallet(){
- if(!currentUser)return;
- const {data,error}=await supabase.from('wallets').select('available_balance,pending_balance').eq('user_id',currentUser.id).maybeSingle();
- if(error){console.error(error);return;}
- currentWallet=data||{available_balance:0,pending_balance:0};
- const available=Number(currentWallet.available_balance||0),pending=Number(currentWallet.pending_balance||0);
- el('availableBalance').textContent=money(available);
- el('pendingBalance').textContent=money(pending);
- el('walletAvailable').textContent=money(available);
- el('walletPending').textContent=money(pending);
- el('withdrawAvailable').textContent=money(available);
- const {data:credits}=await supabase.from('transactions').select('amount').eq('user_id',currentUser.id).in('transaction_type',['earning','credit','task_reward']);
- const total=(credits||[]).reduce((sum,row)=>sum+Number(row.amount||0),0);
- el('totalEarned').textContent=money(total);
-}
-
-el('withdrawForm').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!currentUser){message('withdrawMessage','Please log in again.','error');return;}
- const amount=Number(el('withdrawAmount').value),bank=el('bankName').value.trim(),account=el('accountNumber').value.trim(),name=el('accountName').value.trim();
- const button=el('withdrawButton');
- if(!Number.isFinite(amount)||amount<=0){message('withdrawMessage','Enter an amount greater than zero.','error');return;}
- if(!/^[0-9]{10}$/.test(account)){message('withdrawMessage','Enter a valid 10-digit account number.','error');return;}
- loading(button,true,'Submit withdrawal request');
- try{
-  const {data,error}=await supabase.rpc('request_lifehub_withdrawal',{p_amount:amount,p_bank_name:bank,p_account_number:account,p_account_name:name});
-  if(error)throw error;
-  message('withdrawMessage','Withdrawal request submitted. Reference: '+data+'. It is pending review; this is not yet a bank transfer.','success');
-  el('withdrawForm').reset();
-  await refreshWallet();
-  await loadHistory();
- }catch(err){message('withdrawMessage',err.message||'Could not submit withdrawal request.','error');}
- finally{loading(button,false,'Submit withdrawal request');}
-});
-
-async function loadHistory(){
- if(!currentUser)return;
- const {data:tx,error:txError}=await supabase.from('transactions').select('transaction_type,amount,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);
- if(txError){el('transactionRows').innerHTML='<tr><td colspan="4">Could not load transactions. '+escapeHtml(txError.message)+'</td></tr>';}
- else if(!tx?.length){el('transactionRows').innerHTML='<tr><td colspan="4" class="empty">No transactions yet.</td></tr>';}
- else el('transactionRows').innerHTML=tx.map(t=>`<tr><td>${new Date(t.created_at).toLocaleDateString()}</td><td>${escapeHtml(t.transaction_type)}</td><td>${money(t.amount)}</td><td>${escapeHtml(t.description||'')}</td></tr>`).join('');
-
- const {data:wr,error:wrError}=await supabase.from('withdrawal_requests').select('amount,bank_name,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);
- if(wrError){el('withdrawalRows').innerHTML='<tr><td colspan="4">Could not load withdrawals. '+escapeHtml(wrError.message)+'</td></tr>';}
- else if(!wr?.length){el('withdrawalRows').innerHTML='<tr><td colspan="4" class="empty">No withdrawal requests yet.</td></tr>';}
- else el('withdrawalRows').innerHTML=wr.map(w=>`<tr><td>${new Date(w.created_at).toLocaleDateString()}</td><td>${money(w.amount)}</td><td>${escapeHtml(w.bank_name)}</td><td>${escapeHtml(w.status)}</td></tr>`).join('');
-}
-function escapeHtml(value){
- return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-window.copyReferral=async function(){
- const code=el('referralCode').textContent;
- try{await navigator.clipboard.writeText(code);message('referralMessage','Referral code copied.','success');}
- catch{message('referralMessage','Your referral code is: '+code,'info');}
-};
-window.logout=async function(){
- const {error}=await supabase.auth.signOut();
- if(error){alert(error.message);return;}
- currentUser=null;currentProfile=null;currentWallet=null;
- el('loginPassword').value='';
- showPublic('home');
-};
-const savedEmail=localStorage.getItem('lifehub_email');
-if(savedEmail){el('loginEmail').value=savedEmail;el('rememberEmail').checked=true;}
-supabase.auth.onAuthStateChange((event,session)=>{
- if(event==='SIGNED_OUT'){currentUser=null;showPublic('home');}
-});
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://pbjhyvvkctuidtuvbyfu.supabase.co','sb_publishable_YCg2sI8d0KuE2Q4YmbPIJg_HdmLC61Q');
+const $=id=>document.getElementById(id), money=n=>'₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const categories=[['📚','Education'],['💼','Jobs'],['🏢','Business'],['👥','Community'],['🛠️','Daily Services'],['💻','Technology']];
+let user=null,profile=null,wallet={available_balance:0,pending_balance:0};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(id,t,kind='info'){ $(id).textContent=t;$(id).className='msg '+kind; }
+function busy(id,on,label){$(id).disabled=on;$(id).textContent=on?'Please wait…':label;}
+function renderServices(id){$(id).innerHTML=categories.map(([icon,name])=>`<article class="card"><div style="font-size:25px">${icon}</div><h3>${name}</h3><p>Explore opportunities and services in ${name.toLowerCase()}.</p><button onclick="chooseCategory('${name}')">Explore ${name}</button></article>`).join('');}
+renderServices('publicServices');renderServices('memberServices');
+$('taskCategory').innerHTML=categories.map(x=>`<option>${x[1]}</option>`).join('');
+window.chooseCategory=name=>{ $('taskCategory').value=name;openView('earn'); };
+window.showPublic=page=>{ $('home').style.display=page==='home'?'block':'none';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));if(page!=='home')$(page).classList.add('active');$('topNav').classList.remove('hidden');$('logoutTop').classList.add('hidden');window.scrollTo(0,0); };
+window.openView=view=>{document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('view-'+view).classList.add('active');if(view==='earn')loadTasks();if(view==='wallet'||view==='withdraw'||view==='overview')refreshWallet();if(view==='history')loadHistory();if(view==='admin')loadAdmin();window.scrollTo(0,0);};
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
+function showDashboard(){ $('home').style.display='none';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('dashboard').classList.add('active');$('topNav').classList.add('hidden');$('logoutTop').classList.remove('hidden');openView('overview'); }
+$('registerForm').addEventListener('submit',async e=>{e.preventDefault();if($('regPassword').value!==$('confirmPassword').value){msg('registerMessage','Passwords do not match.','error');return;}busy('registerButton',true,'Create account');try{let {data,error}=await supabase.auth.signUp({email:$('regEmail').value.trim(),password:$('regPassword').value,options:{data:{full_name:$('regName').value.trim(),phone_number:$('regPhone').value.trim()}}});if(error)throw error;msg('registerMessage',data.session?'Account created.':'Account created; confirm your email, then log in.','success');if(data.session)await loadUser();}catch(e){msg('registerMessage',e.message,'error');}finally{busy('registerButton',false,'Create account');}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();busy('loginButton',true,'Login');try{let {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;await loadUser();}catch(e){msg('loginMessage',e.message,'error');}finally{busy('loginButton',false,'Login');}});
+window.forgotPassword=async()=>{let email=$('loginEmail').value.trim();if(!email){msg('loginMessage','Enter your email first.','error');return;}let {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg('loginMessage',error?error.message:'If the account exists, a reset email has been sent.','success');};
+async function loadUser(){let {data,error}=await supabase.auth.getUser();if(error||!data.user){showPublic('home');return;}user=data.user;let p=await supabase.from('profiles').select('full_name,phone_number,role').eq('id',user.id).maybeSingle();profile=p.data||{full_name:user.user_metadata?.full_name||'LIFEHUB Member',phone_number:user.user_metadata?.phone_number||'',role:'member'};$('welcomeName').textContent='Welcome, '+profile.full_name+'!';$('userEmail').textContent=user.email||'';$('roleLabel').textContent=(profile.role||'member').toUpperCase();$('adminTab').classList.toggle('hidden',profile.role!=='admin');$('profileName').textContent='Name: '+(profile.full_name||'');$('profileEmail').textContent='Email: '+(user.email||'');$('profilePhone').textContent='Phone: '+(profile.phone_number||'');$('referralCode').textContent=user.id.slice(0,8).toUpperCase();showDashboard();await refreshWallet();}
+async function refreshWallet(){if(!user)return;let {data,error}=await supabase.from('wallets').select('available_balance,pending_balance').eq('user_id',user.id).maybeSingle();if(error){console.error(error);return;}wallet=data||{available_balance:0,pending_balance:0};let a=Number(wallet.available_balance||0),p=Number(wallet.pending_balance||0);['availableBalance','walletAvailable','withdrawAvailable'].forEach(id=>$(id).textContent=money(a));['pendingBalance','walletPending'].forEach(id=>$(id).textContent=money(p));let c=await supabase.from('transactions').select('amount').eq('user_id',user.id).in('transaction_type',['earning','credit','task_reward']);$('totalEarned').textContent=money((c.data||[]).reduce((s,r)=>s+Number(r.amount||0),0));}
+$('taskForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;busy('taskButton',true,'Create task');try{let title='['+$('taskCategory').value+'] '+$('taskTitle').value.trim();let {data,error}=await supabase.rpc('lifehub_create_task',{p_title:title,p_description:$('taskDescription').value.trim(),p_amount:Number($('taskAmount').value)});if(error)throw error;msg('taskMessage','Task created. It is not visible to members until you submit funding proof and an administrator approves it. Task ID: '+data,'success');$('taskForm').reset();await loadTasks();}catch(e){msg('taskMessage',e.message,'error');}finally{busy('taskButton',false,'Create task');}});
+async function loadTasks(){if(!user)return;$('taskList').textContent='Loading tasks…';let {data,error}=await supabase.from('lifehub_tasks').select('id,created_by,title,description,reward_amount,status,assigned_to,created_at').order('created_at',{ascending:false}).limit(60);if(error){$('taskList').textContent='Could not load tasks: '+error.message;return;}if(!data?.length){$('taskList').innerHTML='<p class="muted">No tasks yet. Create a task above to get started.</p>';return;}let ids=data.map(t=>t.id);let apps=await supabase.from('lifehub_applications').select('id,task_id,member_id,status').in('task_id',ids);let myApps=apps.data||[];$('taskList').innerHTML=data.map(t=>{let own=t.created_by===user.id,applied=myApps.some(a=>a.task_id===t.id&&a.member_id===user.id);let actions='';if(t.status==='pending_funding'&&own)actions=`<button onclick="fundTask('${t.id}')">Submit funding reference</button>`;else if(t.status==='open'&&!own&&!applied)actions=`<button onclick="applyTask('${t.id}')">Apply</button>`;else if(t.status==='in_progress'&&t.assigned_to===user.id)actions=`<button onclick="submitWork('${t.id}')">Submit completed work</button>`;return `<article class="card"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><p><b>Reward:</b> ${money(t.reward_amount)} · <b>Status:</b> ${esc(t.status)}</p><p class="muted">${own?'Your task': 'Task ID: '+t.id.slice(0,8)}</p><div class="actions">${actions}</div></article>`;}).join('');}
+window.fundTask=async id=>{let ref=prompt('Enter your bank transfer reference:');if(!ref)return;let proof=prompt('Optional proof URL (leave blank if unavailable):')||'';let {error}=await supabase.rpc('lifehub_submit_funding',{p_task_id:id,p_reference:ref,p_proof_url:proof||null});if(error)alert(error.message);else{alert('Funding submitted for administrator review.');loadTasks();}};
+window.applyTask=async id=>{let {error}=await supabase.rpc('lifehub_apply_task',{p_task_id:id});if(error)alert(error.message);else{alert('Application submitted.');loadTasks();}};
+window.submitWork=async id=>{let text=prompt('Describe the completed work and provide the result:');if(!text)return;let {error}=await supabase.rpc('lifehub_submit_work',{p_task_id:id,p_text:text,p_attachment_url:null});if(error)alert(error.message);else{alert('Work submitted for review.');loadTasks();}};
+$('withdrawForm').addEventListener('submit',async e=>{e.preventDefault();let amount=Number($('withdrawAmount').value),account=$('accountNumber').value.trim();if(!/^[0-9]{10}$/.test(account)){msg('withdrawMessage','Enter a valid 10-digit account number.','error');return;}busy('withdrawButton',true,'Submit request');try{let {data,error}=await supabase.rpc('request_lifehub_withdrawal',{p_amount:amount,p_bank_name:$('bankName').value.trim(),p_account_number:account,p_account_name:$('accountName').value.trim()});if(error)throw error;msg('withdrawMessage','Request submitted for review. This does not send a bank transfer. Reference: '+data,'success');$('withdrawForm').reset();await refreshWallet();await loadHistory();}catch(e){msg('withdrawMessage',e.message,'error');}finally{busy('withdrawButton',false,'Submit request');}});
+async function loadHistory(){if(!user)return;let tx=await supabase.from('transactions').select('transaction_type,amount,description,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);$('transactionRows').innerHTML=tx.error?`<tr><td colspan="4">${esc(tx.error.message)}</td></tr>`:(tx.data||[]).map(t=>`<tr><td>${new Date(t.created_at).toLocaleDateString()}</td><td>${esc(t.transaction_type)}</td><td>${money(t.amount)}</td><td>${esc(t.description)}</td></tr>`).join('')||'<tr><td colspan="4">No transactions.</td></tr>';let w=await supabase.from('withdrawal_requests').select('amount,bank_name,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);$('withdrawalRows').innerHTML=w.error?`<tr><td colspan="4">${esc(w.error.message)}</td></tr>`:(w.data||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString()}</td><td>${money(x.amount)}</td><td>${esc(x.bank_name)}</td><td>${esc(x.status)}</td></tr>`).join('')||'<tr><td colspan="4">No withdrawal requests.</td></tr>';}
+async function adminList(table,select,where,container,renderer){let q=supabase.from(table).select(select).order('created_at',{ascending:false}).limit(50);if(where)q=q.eq(where[0],where[1]);let {data,error}=await q;$(container).innerHTML=error?`<p class="error">${esc(error.message)}</p>`:(data||[]).map(renderer).join('')||'<p class="muted">Nothing awaiting action.</p>';return data||[];}
+async function loadAdmin(){if(profile?.role!=='admin'){msg('adminMessage','Administrator access required.','error');return;}msg('adminMessage','Loading administration records…');await adminList('lifehub_funding','id,task_id,amount,bank_reference,proof_url,status,created_at', ['status','pending'],'adminFunding',x=>`<article class="card"><b>Funding ${esc(x.id.slice(0,8))}</b><p>Task: ${esc(x.task_id)} · ${money(x.amount)}</p><p>Reference: ${esc(x.bank_reference)}</p><p>Status: ${esc(x.status)}</p><div class="actions"><button onclick="reviewFunding('${x.id}',true)">Approve</button><button class="danger" onclick="reviewFunding('${x.id}',false)">Reject</button></div></article>`);await adminList('lifehub_applications','id,task_id,member_id,status,created_at',['status','applied'],'adminApplications',x=>`<article class="card"><b>Application</b><p>Task: ${esc(x.task_id)}</p><p>Member: ${esc(x.member_id)}</p><button onclick="acceptApplication('${x.id}')">Accept member</button></article>`);await adminList('lifehub_submissions','id,task_id,member_id,submission_text,status,created_at',['status','submitted'],'adminSubmissions',x=>`<article class="card"><b>Submitted work</b><p>Task: ${esc(x.task_id)}</p><p>Member: ${esc(x.member_id)}</p><p>${esc(x.submission_text)}</p><div class="actions"><button onclick="reviewSubmission('${x.id}',true)">Approve work</button><button class="danger" onclick="reviewSubmission('${x.id}',false)">Reject work</button></div></article>`);await adminList('withdrawal_requests','id,user_id,amount,bank_name,account_number,account_name,status,created_at',['status','pending'],'adminWithdrawals',x=>`<article class="card"><b>Withdrawal ${money(x.amount)}</b><p>${esc(x.bank_name)} · ${esc(x.account_number)}</p><p>${esc(x.account_name)} · User ${esc(x.user_id)}</p><div class="actions"><button onclick="reviewWithdrawal('${x.id}',true)">Approve record</button><button class="danger" onclick="reviewWithdrawal('${x.id}',false)">Reject</button></div></article>`);msg('adminMessage','Admin lists loaded. Any permission error shown above must be corrected in Supabase before actions can work.');}
+window.reviewFunding=async(id,yes)=>{if(!confirm((yes?'Approve':'Reject')+' this funding?'))return;let {error}=await supabase.rpc('lifehub_review_funding',{p_funding_id:id,p_approve:yes});if(error)alert(error.message);else{alert('Funding decision saved.');loadAdmin();loadTasks();}};
+window.acceptApplication=async id=>{if(!confirm('Accept this member for the task?'))return;let {error}=await supabase.rpc('lifehub_accept_member',{p_application_id:id});if(error)alert(error.message);else{alert('Member accepted.');loadAdmin();loadTasks();}};
+window.reviewSubmission=async(id,yes)=>{if(!confirm((yes?'Approve':'Reject')+' this submitted work?'))return;let {error}=await supabase.rpc('lifehub_review_submission',{p_submission_id:id,p_approve:yes});if(error)alert(error.message);else{alert(yes?'Work approved; the database function should credit the 80/20 split.':'Work rejected.');loadAdmin();loadTasks();await refreshWallet();}};
+window.reviewWithdrawal=async(id,yes)=>{if(!confirm((yes?'Approve':'Reject')+' this withdrawal request?'))return;let {error}=await supabase.rpc('lifehub_review_withdrawal',{p_request_id:id,p_approve:yes});if(error)alert(error.message);else{alert(yes?'Approval recorded. You must now send the bank transfer manually.':'Withdrawal rejected.');loadAdmin();}};
+window.copyReferral=async()=>{try{await navigator.clipboard.writeText($('referralCode').textContent);msg('referralMessage','Referral code copied.','success');}catch{msg('referralMessage','Your referral code: '+$('referralCode').textContent);}};
+window.logout=async()=>{let {error}=await supabase.auth.signOut();if(error){alert(error.message);return;}user=null;profile=null;showPublic('home');};
+window.refreshAll=async()=>{await refreshWallet();await loadTasks();await loadHistory();if(profile?.role==='admin')await loadAdmin();};
+supabase.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){user=null;profile=null;showPublic('home');}});
 await loadUser();
-</script>
-</body>
-</html>
+</script></body></html>

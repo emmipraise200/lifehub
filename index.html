@@ -53,8 +53,69 @@ window.forgotPassword=async()=>{let email=$('loginEmail').value.trim();if(!email
 async function loadUser(){let {data,error}=await supabase.auth.getUser();if(error||!data.user){showPublic('home');return;}user=data.user;let p=await supabase.from('profiles').select('full_name,phone_number,role').eq('id',user.id).maybeSingle();profile=p.data||{full_name:user.user_metadata?.full_name||'LIFEHUB Member',phone_number:user.user_metadata?.phone_number||'',role:'member'};$('welcomeName').textContent='Welcome, '+profile.full_name+'!';$('userEmail').textContent=user.email||'';$('roleLabel').textContent=(profile.role||'member').toUpperCase();$('adminTab').classList.toggle('hidden',profile.role!=='admin');$('profileName').textContent='Name: '+(profile.full_name||'');$('profileEmail').textContent='Email: '+(user.email||'');$('profilePhone').textContent='Phone: '+(profile.phone_number||'');$('referralCode').textContent=user.id.slice(0,8).toUpperCase();showDashboard();await refreshWallet();}
 async function refreshWallet(){if(!user)return;let {data,error}=await supabase.from('wallets').select('available_balance,pending_balance').eq('user_id',user.id).maybeSingle();if(error){console.error(error);return;}wallet=data||{available_balance:0,pending_balance:0};let a=Number(wallet.available_balance||0),p=Number(wallet.pending_balance||0);['availableBalance','walletAvailable','withdrawAvailable'].forEach(id=>$(id).textContent=money(a));['pendingBalance','walletPending'].forEach(id=>$(id).textContent=money(p));let c=await supabase.from('transactions').select('amount').eq('user_id',user.id).in('transaction_type',['earning','credit','task_reward']);$('totalEarned').textContent=money((c.data||[]).reduce((s,r)=>s+Number(r.amount||0),0));}
 $('taskForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;busy('taskButton',true,'Create task');try{let title='['+$('taskCategory').value+'] '+$('taskTitle').value.trim();let {data,error}=await supabase.rpc('lifehub_create_task',{p_title:title,p_description:$('taskDescription').value.trim(),p_amount:Number($('taskAmount').value)});if(error)throw error;msg('taskMessage','Task created. It is not visible to members until you submit funding proof and an administrator approves it. Task ID: '+data,'success');$('taskForm').reset();await loadTasks();}catch(e){msg('taskMessage',e.message,'error');}finally{busy('taskButton',false,'Create task');}});
-async function loadTasks(){if(!user)return;$('taskList').textContent='Loading tasks…';let {data,error}=await supabase.from('lifehub_tasks').select('id,created_by,title,description,reward_amount,status,assigned_to,created_at').order('created_at',{ascending:false}).limit(60);if(error){$('taskList').textContent='Could not load tasks: '+error.message;return;}if(!data?.length){$('taskList').innerHTML='<p class="muted">No tasks yet. Create a task above to get started.</p>';return;}let ids=data.map(t=>t.id);let apps=await supabase.from('lifehub_applications').select('id,task_id,member_id,status').in('task_id',ids);let myApps=apps.data||[];$('taskList').innerHTML=data.map(t=>{let own=t.created_by===user.id,applied=myApps.some(a=>a.task_id===t.id&&a.member_id===user.id);let actions='';if(t.status==='pending_funding'&&own)actions=`<button onclick="fundTask('${t.id}')">Submit funding reference</button>`;else if(t.status==='open'&&!own&&!applied)actions=`<button onclick="applyTask('${t.id}')">Apply</button>`;else if(t.status==='in_progress'&&t.assigned_to===user.id)actions=`<button onclick="submitWork('${t.id}')">Submit completed work</button>`;return `<article class="card"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><p><b>Reward:</b> ${money(t.reward_amount)} · <b>Status:</b> ${esc(t.status)}</p><p class="muted">${own?'Your task': 'Task ID: '+t.id.slice(0,8)}</p><div class="actions">${actions}</div></article>`;}).join('');}
-window.fundTask=async id=>{let ref=prompt('Enter your bank transfer reference:');if(!ref)return;let proof=prompt('Optional proof URL (leave blank if unavailable):')||'';let {error}=await supabase.rpc('lifehub_submit_funding',{p_task_id:id,p_reference:ref,p_proof_url:proof||null});if(error)alert(error.message);else{alert('Funding submitted for administrator review.');loadTasks();}};
+async function loadTasks(){if(!user)return;$('taskList').textContent='Loading tasks…';let {data,error}=await supabase.from('lifehub_tasks').select('id,created_by,title,description,reward_amount,status,assigned_to,created_at').order('created_at',{ascending:false}).limit(60);if(error){$('taskList').textContent='Could not load tasks: '+error.message;return;}if(!data?.length){$('taskList').innerHTML='<p class="muted">No tasks yet. Create a task above to get started.</p>';return;}let ids=data.map(t=>t.id);let apps=await supabase.from('lifehub_applications').select('id,task_id,member_id,status').in('task_id',ids);let myApps=apps.data||[];$('taskList').innerHTML=data.map(t=>{let own=t.created_by===user.id,applied=myApps.some(a=>a.task_id===t.id&&a.member_id===user.id);let actions='';if(t.status==='pending_funding'&&own)actions=`<button onclick="fundTask('${t.id}')">Submit funding reference and receipt</button>`;else if(t.status==='open'&&!own&&!applied)actions=`<button onclick="applyTask('${t.id}')">Apply</button>`;else if(t.status==='in_progress'&&t.assigned_to===user.id)actions=`<button onclick="submitWork('${t.id}')">Submit completed work</button>`;return `<article class="card"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><p><b>Reward:</b> ${money(t.reward_amount)} · <b>Status:</b> ${esc(t.status)}</p><p class="muted">${own?'Your task': 'Task ID: '+t.id.slice(0,8)}</p><div class="actions">${actions}</div></article>`;}).join('');}
+window.fundTask = async id => {
+  if (!user) {
+    alert('Please log in first.');
+    return;
+  }
+
+  const ref = prompt('Enter your actual bank transfer reference:');
+  if (!ref || !ref.trim()) return;
+
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.accept = 'image/jpeg,image/png,application/pdf';
+
+  picker.onchange = async () => {
+    const file = picker.files && picker.files[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Receipt must not exceed 5 MB.');
+      return;
+    }
+
+    const allowed = ['image/jpeg', 'image/png', 'application/pdf'];
+    if (!allowed.includes(file.type)) {
+      alert('Upload a JPG, PNG or PDF receipt.');
+      return;
+    }
+
+    try {
+      const extension = file.type === 'application/pdf'
+        ? 'pdf'
+        : file.type === 'image/png' ? 'png' : 'jpg';
+
+      const path = `${user.id}/${id}/${Date.now()}.${extension}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('lifehub-payment-proofs')
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error } = await supabase.rpc('lifehub_submit_funding', {
+        p_task_id: id,
+        p_reference: ref.trim(),
+        p_proof_url: path
+      });
+
+      if (error) throw error;
+
+      alert('Receipt uploaded. Funding is awaiting administrator verification.');
+      await loadTasks();
+
+    } catch (error) {
+      alert('Funding submission failed: ' + error.message);
+    }
+  };
+
+  picker.click();
+};
 window.applyTask=async id=>{let {error}=await supabase.rpc('lifehub_apply_task',{p_task_id:id});if(error)alert(error.message);else{alert('Application submitted.');loadTasks();}};
 window.submitWork=async id=>{let text=prompt('Describe the completed work and provide the result:');if(!text)return;let {error}=await supabase.rpc('lifehub_submit_work',{p_task_id:id,p_text:text,p_attachment_url:null});if(error)alert(error.message);else{alert('Work submitted for review.');loadTasks();}};
 $('withdrawForm').addEventListener('submit',async e=>{e.preventDefault();let amount=Number($('withdrawAmount').value),account=$('accountNumber').value.trim();if(!/^[0-9]{10}$/.test(account)){msg('withdrawMessage','Enter a valid 10-digit account number.','error');return;}busy('withdrawButton',true,'Submit request');try{let {data,error}=await supabase.rpc('request_lifehub_withdrawal',{p_amount:amount,p_bank_name:$('bankName').value.trim(),p_account_number:account,p_account_name:$('accountName').value.trim()});if(error)throw error;msg('withdrawMessage','Request submitted for review. This does not send a bank transfer. Reference: '+data,'success');$('withdrawForm').reset();await refreshWallet();await loadHistory();}catch(e){msg('withdrawMessage',e.message,'error');}finally{busy('withdrawButton',false,'Submit request');}});

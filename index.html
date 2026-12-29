@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEHUB</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #172033;
+}
+
+header {
+    background: #102a56;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38d9a9;
+}
+
+nav button, .main-btn {
+    background: #38d9a9;
+    color: #102a56;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+section {
+    padding: 35px 20px;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.service, .form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.service {
+    text-align: center;
+}
+
+.service h3 {
+    color: #102a56;
+    margin-bottom: 10px;
+}
+
+.page {
+    display: none;
+    padding: 35px 20px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.page.active {
+    display: block;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: #102a56;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.switch a {
+    color: #087f5b;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+footer {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LIFEHUB</div>
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('login')">Login</button>
+    </nav>
+</header>
+
+<div id="home">
+    <div class="hero">
+        <h1>Welcome to LIFEHUB</h1>
+        <p>
+            Everything you need, all in one place.
+            Learn, connect, discover opportunities
+            and grow with LIFEHUB.
+        </p>
+        <button class="main-btn" onclick="showPage('register')">
+            Get Started
+        </button>
+    </div>
+
+    <section>
+        <h2>Explore LIFEHUB</h2>
+        <div class="services">
+            <div class="service">
+                <h3>Education</h3>
+                <p>Learning and academic resources.</p>
+            </div>
+            <div class="service">
+                <h3>Jobs</h3>
+                <p>Discover career opportunities.</p>
+            </div>
+            <div class="service">
+                <h3>Business</h3>
+                <p>Explore business opportunities.</p>
+            </div>
+            <div class="service">
+                <h3>Community</h3>
+                <p>Connect with other people.</p>
+            </div>
+            <div class="service">
+                <h3>Daily Services</h3>
+                <p>Useful everyday resources.</p>
+            </div>
+            <div class="service">
+                <h3>Technology</h3>
+                <p>Explore technology and innovation.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="register" class="page">
+    <div class="form-box">
+        <h2>Create Your LIFEHUB Account</h2>
+        <form id="registerForm">
+            <input id="regName" type="text"
+                placeholder="Your full name" required>
+            <input id="regEmail" type="email"
+                placeholder="Email address" required>
+            <input id="regPassword" type="password"
+                placeholder="Create password (at least 8 characters)"
+                minlength="8" required>
+            <button type="submit">Create Account</button>
+        </form>
+        <p class="switch">
+            Already registered?
+            <a onclick="showPage('login')">Login</a>
+        </p>
+        <p id="registerMessage" class="message"></p>
+    </div>
+</div>
+
+<div id="login" class="page">
+    <div class="form-box">
+        <h2>Login to LIFEHUB</h2>
+        <form id="loginForm">
+            <input id="loginEmail" type="email"
+                placeholder="Email address" required>
+            <input id="loginPassword" type="password"
+                placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p class="switch">
+            New to LIFEHUB?
+            <a onclick="showPage('register')">Create account</a>
+        </p>
+        <p id="loginMessage" class="message"></p>
+    </div>
+</div>
+
+<div id="dashboard" class="page">
+    <div class="form-box">
+        <h2>Welcome to LIFEHUB Dashboard</h2>
+        <p id="userEmail"></p>
+        <p style="margin-top:15px">
+            Your LIFEHUB journey starts here.
+        </p>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 LIFEHUB. All Rights Reserved.</p>
+    <p>Connecting People. Creating Opportunities.</p>
+</footer>
+
+<script type="module">
+import { createClient }
+from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL =
+'https://pbjhyvvkctuidtuvbyfu.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_YCg2sI8d0KuE2Q4YmbPIJg_HdmLC61Q';
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+window.showPage = function(page) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById('home').style.display =
+        page === 'home' ? 'block' : 'none';
+
+    if (page !== 'home') {
+        document.getElementById(page).classList.add('active');
+    }
+};
+
+document.getElementById('registerForm')
+.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const password = document.getElementById('regPassword').value;
+    const message = document.getElementById('registerMessage');
+
+    message.textContent = 'Creating account...';
+
+    const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { full_name: name }
+        }
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    if (data.session) {
+        message.textContent = 'Account created successfully!';
+        await checkUser();
+    } else {
+        message.textContent =
+        'Account created. Check your email to confirm your account.';
+    }
+});
+
+document.getElementById('loginForm')
+.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const message = document.getElementById('loginMessage');
+
+    message.textContent = 'Logging in...';
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    await checkUser();
+});
+
+async function checkUser() {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error || !data.user) return;
+
+    document.getElementById('userEmail').textContent =
+        'Logged in as: ' + data.user.email;
+
+    window.showPage('dashboard');
+}
+
+window.logout = async function() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    window.showPage('home');
+};
+
+await checkUser();
+</script>
+
+</body>
+</html>
